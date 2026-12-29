@@ -15,6 +15,8 @@ public class SensorDevice : Device
 
     public override string GetDetail() => Measurement;
 
+
+    // Gives a warning if the sensor is offline, or a notice if it is under maintenance.
     public override string? GetHealthAlert()
     {
         return Status switch
@@ -24,7 +26,7 @@ public class SensorDevice : Device
             _ => null
         };
     }
-
+    // The measurement cannot be empty or longer than 30 characters.
     protected override void SetDetail(string detail)
     {
         if (string.IsNullOrWhiteSpace(detail) || detail.Trim().Length > 30)
