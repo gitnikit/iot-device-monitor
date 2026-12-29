@@ -17,7 +17,7 @@ public class GatewayDevice : Device
 
     // An offline gateway cuts off other devices, so it is more serious than a sensor.
     public override bool IsCritical() => Status == DeviceStatus.Offline;
-
+    // Gives a critical alert if the gateway is offline, or a notice if it is under maintenance.
     public override string? GetHealthAlert()
     {
         return Status switch
@@ -37,7 +37,7 @@ public class GatewayDevice : Device
 
         SetPortCount(portCount);
     }
-
+    // The port count must be between 1 and 128.
     private void SetPortCount(int portCount)
     {
         if (portCount < 1 || portCount > 128)
