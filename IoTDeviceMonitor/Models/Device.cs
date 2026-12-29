@@ -21,7 +21,7 @@ public abstract class Device
 
     [JsonInclude]
     public DateTime LastUpdated { get; private set; }
-
+    // Checks the values first, then creates the device and records the time.
     protected Device(string id, string name, string ipAddress, DeviceStatus status)
     {
         if (!InputValidator.IsValidId(id))
@@ -52,7 +52,7 @@ public abstract class Device
     {
         return false;
     }
-
+    // Changes the name, IP and detail, and records the time of the change.
     public void Update(string name, string ipAddress, string detail)
     {
         // Check everything first, so a bad value never leaves a half-updated device.
@@ -63,14 +63,14 @@ public abstract class Device
         IpAddress = ipAddress;
         LastUpdated = DateTime.Now;
     }
-
+    // Checks that the new status is valid, saves it and records the time.
     public void ChangeStatus(DeviceStatus newStatus)
     {
         CheckStatus(newStatus);
         Status = newStatus;
         LastUpdated = DateTime.Now;
     }
-
+    // Stops with an error if the name or IP address is not valid.
     private static void CheckNameAndIp(string name, string ipAddress)
     {
         if (!InputValidator.IsValidName(name))
@@ -83,7 +83,7 @@ public abstract class Device
             throw new ArgumentException("IP address must be IPv4, for example 192.168.1.10.");
         }
     }
-
+    // Stops with an error if the status is not Online, Offline or Maintenance.
     private static void CheckStatus(DeviceStatus status)
     {
         if (!Enum.IsDefined(status))
