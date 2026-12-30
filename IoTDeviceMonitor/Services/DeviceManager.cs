@@ -18,7 +18,7 @@ public class DeviceManager
         _repository = repository;
         _logger = logger;
     }
-
+    // Gives a read-only list of all devices.
     public IReadOnlyList<Device> GetAll() => _devices.AsReadOnly();
 
     // Returns a warning message, or null if loading went well.
@@ -54,7 +54,7 @@ public class DeviceManager
             return false;
         }
     }
-
+    // Adds a device only if its ID and IP address are not already used.
     public void AddDevice(Device device)
     {
         if (FindById(device.Id) != null)
@@ -119,12 +119,12 @@ public class DeviceManager
 
         return matches;
     }
-
+    // Writes the search and the number of matches to the log.
     public void RecordSearch(string field, string value, int matches)
     {
         _logger.Log($"Search by {field} for '{value}': {matches} match(es).");
     }
-
+    // Updates a device. Another device cannot already have the new IP address.
     public void UpdateDevice(string id, string name, string ipAddress, string detail)
     {
         Device device = GetExisting(id);
@@ -138,7 +138,7 @@ public class DeviceManager
         device.Update(name, ipAddress, detail);
         _logger.Log($"Device updated: {device.Id} ({device.Name}, {device.IpAddress}).");
     }
-
+    // Changes the status and logs the old and new values.
     public void ChangeStatus(string id, DeviceStatus status)
     {
         Device device = GetExisting(id);
@@ -147,7 +147,7 @@ public class DeviceManager
         device.ChangeStatus(status);
         _logger.Log($"Status changed: {device.Id} from {oldStatus} to {status}.");
     }
-
+    // Removes the device with this ID and logs it.
     public void DeleteDevice(string id)
     {
         Device device = GetExisting(id);
@@ -171,7 +171,7 @@ public class DeviceManager
 
         return copy;
     }
-
+    // Removes the device with this ID and logs it.
     private Device GetExisting(string id)
     {
         Device? device = FindById(id);
@@ -183,7 +183,7 @@ public class DeviceManager
 
         return device!;
     }
-
+    // Logs the error message, then stops the action with an exception.
     private void Fail(string message)
     {
         _logger.LogError(message);
